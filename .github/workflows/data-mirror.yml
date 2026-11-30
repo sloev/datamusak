@@ -1,15 +1,8 @@
 name: Data mirror
 
-# Energinet's Energi Data Service refuses browser (cross-origin) requests, so every 10 minutes this
-# copies the last hour of the Danish grid to the `data` branch, which raw.githubusercontent.com
-# serves with CORS. The branch is a single, force-pushed commit, so it never grows.
+# Manually copy the latest Danish grid data to the `data` branch for browser access.
 on:
-  schedule:
-    - cron: '*/10 * * * *'
   workflow_dispatch:
-  push:
-    branches: [master]
-    paths: [scripts/mirror-data.mjs, .github/workflows/data-mirror.yml]
 
 permissions:
   contents: write
