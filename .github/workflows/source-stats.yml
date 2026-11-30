@@ -1,14 +1,8 @@
 name: Source stats
 
-# Weekly: open the real site in Chromium on the real network with every source on, record which
-# sources are reachable and how busy they are, commit stats/sources.json, and redeploy.
+# Manually measure source availability and commit the results to stats/sources.json.
 on:
-  schedule:
-    - cron: '17 5 * * 1' # Mondays 05:17 UTC
   workflow_dispatch:
-  push:
-    branches: [master]
-    paths: [scripts/source-stats.mjs, .github/workflows/source-stats.yml]
 
 permissions:
   contents: write
